@@ -26,15 +26,15 @@ Pas de quiz, pas de compte, pas de connexion : on ouvre une fiche, on relit les 
 ## Aperçu
 
 <div align="center">
-<img src="docs/schema-elingage-angles.png" alt="Schéma : angles d'élingage" width="31%" />
-<img src="docs/schema-echafaudage.png" alt="Schéma : échafaudage de pied" width="31%" />
-<img src="docs/schema-dosage-beton.png" alt="Schéma : dosage du béton" width="31%" />
+<img src="docs/schema-signaux.png" alt="Schéma : signaux gestuels" width="31%" />
+<img src="docs/schema-distances-lignes.png" alt="Schéma : distances aux lignes électriques" width="31%" />
+<img src="docs/schema-nacelle.png" alt="Schéma : nacelle balisée" width="31%" />
 </div>
 
 ## Fonctionnalités
 
 - **66 fiches** réparties en **11 domaines**, avec une trame commune : avant, pendant, après, vérifications, interdits, en cas d'incident
-- **62 schémas vectoriels originaux** (aucune photo) en haut des fiches : angles et modes d'élingage, crochet et linguet, échafaudages, tranchée, dosage du béton…
+- **63 schémas vectoriels originaux** (aucune photo) en haut des fiches : angles et modes d'élingage, crochet et linguet, échafaudages, tranchée, dosage du béton au seau…
 - **Recherche** insensible aux accents
 - **Favoris** mémorisés sur le téléphone
 - **Partage** d'une fiche en texte
@@ -49,7 +49,7 @@ Pas de quiz, pas de compte, pas de connexion : on ouvre une fiche, on relit les 
 | Hauteur, échafaudage & étaiement | 7 | échafaudage de pied et roulant, tour d'étaiement, échelles, antichute |
 | Conduite d'engins | 8 | pelle, chargeuse, tombereau, compacteur, chariots, CACES |
 | Habilitation électrique | 6 | titres, B0/H0, consignation, chantier, réseaux, accident |
-| Gros œuvre | 8 | dosage béton, dosage mortier et chape, coffrage, ferraillage, bétonnage, démolition |
+| Gros œuvre | 8 | dosage béton et mortier au seau et à la pelle, coffrage, ferraillage, bétonnage, démolition |
 | Second œuvre | 8 | plâtre et colles, peinture, résines bi-composants, menuiserie, isolation |
 | Couverture & charpente | 3 | travaux en toiture, charpente |
 | Plomberie & chauffage | 3 | plomberie sanitaire, gaz |
@@ -81,7 +81,7 @@ En ligne de commande : `./gradlew assembleDebug` produit l'APK dans `app/build/o
 
 ```
 app/src/main/
-├── assets/illustrations.json        # les schémas (formes vectorielles simples)
+├── assets/illustrations.json        # les schémas (formes vectorielles : lignes, rectangles, cercles, polygones, courbes, dégradés)
 ├── java/com/btpformation/app/
 │   ├── MainActivity.kt
 │   ├── data/
@@ -125,7 +125,7 @@ Pour ajouter un domaine, créer un objet `Categorie` et l'ajouter à la liste da
 
 ### Ajouter un schéma
 
-Les schémas sont décrits dans `app/src/main/assets/illustrations.json` : un identifiant, un titre, une légende, la liste des fiches concernées (`"fiches"`), une taille et une liste de formes (`l` ligne, `r` rectangle, `c` cercle, `p` polygone, `t` texte ; couleurs en `#RRGGBB`, chaîne vide pour « aucune »). Il suffit d'ajouter l'identifiant d'une fiche dans `"fiches"` pour associer un schéma existant à une autre fiche.
+Les schémas sont décrits dans `app/src/main/assets/illustrations.json` : un identifiant, un titre, une légende, la liste des fiches concernées (`"fiches"`), une taille et une liste de formes (`l` ligne, `r` rectangle, `c` cercle, `p` polygone, `b` courbe, `t` texte ; couleurs en `#RRGGBB` ou `#AARRGGBB`, `haut|bas` pour un dégradé vertical, chaîne vide pour « aucune »). Il suffit d'ajouter l'identifiant d'une fiche dans `"fiches"` pour associer un schéma existant à une autre fiche.
 
 ### Relecture
 
@@ -134,7 +134,7 @@ Les relectures par des formateurs, conducteurs de travaux ou préventeurs sont p
 ## Limites connues
 
 - Le contenu est volontairement synthétique : une fiche rappelle l'essentiel, elle ne remplace pas la formation.
-- Les valeurs chiffrées (fréquences de vérification, dosages, distances) sont des **ordres de grandeur** ; le plan, le CCTP, le DTU ou la notice du fabricant priment.
+- Les valeurs chiffrées (fréquences de vérification, dosages au seau, distances) sont des **ordres de grandeur** ; le plan, le CCTP, le DTU ou la notice du fabricant priment.
 - Les schémas sont **indicatifs** : ils illustrent un principe, pas une configuration exacte.
 
 ## Licence
